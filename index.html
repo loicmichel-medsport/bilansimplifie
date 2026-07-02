@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compte rendu de consultation – Médecine du sport</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="logo">
+          <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="20" fill="#1d4ed8"/>
+            <path d="M20 10v20M10 20h20" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+          <span class="logo-text">Consultation</span>
+        </div>
+        <h1 class="app-title">Générateur de compte rendu <span class="title-tag">simplifié</span></h1>
+        <p class="app-subtitle">Traumatologie simplifiée (sans antécédents ni traitements) ou consultation générale complète. Renseignez les éléments, puis générez le texte à copier.</p>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- Menu type de consultation -->
+      <aside class="sidebar">
+        <h2 class="sidebar-title">Type de consultation</h2>
+        <nav class="type-menu" id="type-menu"></nav>
+      </aside>
+
+      <!-- Formulaire -->
+      <main class="main">
+        <!-- Motif -->
+        <section class="card">
+          <label class="field-label" for="f-motif">Motif</label>
+          <textarea id="f-motif" class="field-textarea" rows="2" placeholder="Motif de consultation…"></textarea>
+        </section>
+
+        <!-- Antécédents -->
+        <section class="card" id="card-antecedents">
+          <div class="field-head">
+            <label class="field-label" for="f-antecedents-input">Antécédents</label>
+            <label class="ras-toggle"><input type="checkbox" id="ras-antecedents"> RAS</label>
+          </div>
+          <p class="field-hint">Tapez pour rechercher (liste locale + Wikipédia). Entrée pour ajouter un élément libre.</p>
+          <div class="tagfield" data-field="antecedents">
+            <div class="chips" id="chips-antecedents"></div>
+            <div class="ac-wrap">
+              <input type="text" id="f-antecedents-input" class="ac-input" autocomplete="off"
+                     placeholder="Ex : Hypertension artérielle, Asthme…">
+              <ul class="ac-list" id="ac-antecedents" role="listbox" hidden></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Traitements -->
+        <section class="card" id="card-traitements">
+          <div class="field-head">
+            <label class="field-label" for="f-traitements-input">Traitements</label>
+            <label class="ras-toggle"><input type="checkbox" id="ras-traitements"> RAS</label>
+          </div>
+          <p class="field-hint">Médicaments issus de la base officielle BDPM (ANSM) + Wikipédia. Entrée pour ajouter un élément libre.</p>
+          <div class="tagfield" data-field="traitements">
+            <div class="chips" id="chips-traitements"></div>
+            <div class="ac-wrap">
+              <input type="text" id="f-traitements-input" class="ac-input" autocomplete="off"
+                     placeholder="Ex : Doliprane, Atorvastatine…">
+              <ul class="ac-list" id="ac-traitements" role="listbox" hidden></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Anamnèse (dynamique selon le type) -->
+        <section class="card">
+          <label class="field-label">Anamnèse <span class="anamnese-type-badge" id="anamnese-type-badge"></span></label>
+          <div id="anamnese-structured" class="anamnese-structured"></div>
+          <label class="field-sublabel" for="f-anamnese" id="anamnese-free-label">Histoire de la maladie / complément</label>
+          <textarea id="f-anamnese" class="field-textarea" rows="6" placeholder="Histoire de la maladie, examen clinique, conclusion…"></textarea>
+        </section>
+
+        <!-- Actions -->
+        <div class="actions">
+          <button class="btn btn-primary" id="btn-generate">Générer le compte rendu</button>
+          <button class="btn btn-ghost" id="btn-reset">Tout effacer</button>
+        </div>
+
+        <!-- Résultat -->
+        <section class="card result-card" id="result-card" hidden>
+          <div class="result-head">
+            <h2 class="result-title">Compte rendu</h2>
+            <button class="btn btn-secondary" id="btn-copy">Copier</button>
+          </div>
+          <textarea id="result-text" class="result-text" rows="18" spellcheck="false"></textarea>
+        </section>
+      </main>
+    </div>
+
+    <footer class="app-footer">
+      <p>Données médicaments : Base de Données Publique des Médicaments (ANSM) — Auto-complétion enrichie via Wikipédia FR.</p>
+    </footer>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/types.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
