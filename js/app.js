@@ -394,7 +394,7 @@
       var v = readField(f);
       if (!v) return null;
       if (f.type === 'date') v = frDate(v);
-      if (f.type === 'number' && f.suffix) v = v + ' ' + f.suffix;
+      if (f.suffix) v = v + ' ' + f.suffix;
       return { label: f.label, value: v };
     }).filter(Boolean);
   }
